@@ -23,10 +23,20 @@ import {
 
 type PreviewTab = "web" | "android" | "architecture";
 
-const PREVIEW_TABS: { id: PreviewTab; label: string; icon: typeof Globe }[] = [
-  { id: "web", label: "Web Platform", icon: Globe },
-  { id: "android", label: "Android App", icon: Smartphone },
-  { id: "architecture", label: "System Architecture", icon: Layers },
+const PREVIEW_TABS: {
+  id: PreviewTab;
+  label: string;
+  shortLabel: string;
+  icon: typeof Globe;
+}[] = [
+  { id: "web", label: "Web Platform", shortLabel: "Web", icon: Globe },
+  { id: "android", label: "Android App", shortLabel: "Android", icon: Smartphone },
+  {
+    id: "architecture",
+    label: "System Architecture",
+    shortLabel: "Architecture",
+    icon: Layers,
+  },
 ];
 
 export function AlphaResultShowcase() {
@@ -92,7 +102,7 @@ export function AlphaResultShowcase() {
             {/* Main 2-Column Case Study Body */}
             <div className="grid gap-10 p-5 sm:p-8 lg:grid-cols-12">
               {/* Left Narrative & Technical Breakdown */}
-              <div className="space-y-7 lg:col-span-6">
+              <div className="min-w-0 space-y-7 lg:col-span-6">
                 <div>
                   <h3 className="font-display text-2xl font-bold text-[#f4f5f7]">
                     Unified academic workflow from PYQs to automated PDFs
@@ -146,11 +156,11 @@ export function AlphaResultShowcase() {
               </div>
 
               {/* Right Interactive Product & Architecture Preview */}
-              <div className="flex flex-col lg:col-span-6">
+              <div className="flex min-w-0 flex-col lg:col-span-6">
                 <div
                   role="tablist"
                   aria-label="AlphaResult product views"
-                  className="mb-4 inline-flex w-full rounded-lg border border-white/10 bg-[#050608] p-1"
+                  className="mb-4 grid w-full grid-cols-3 gap-1 rounded-lg border border-white/10 bg-[#050608] p-1"
                 >
                   {PREVIEW_TABS.map((tab) => {
                     const Icon = tab.icon;
@@ -162,20 +172,25 @@ export function AlphaResultShowcase() {
                         role="tab"
                         aria-selected={active}
                         onClick={() => setActiveTab(tab.id)}
-                        className={`flex flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-2 font-mono text-xs transition-colors ${
+                        className={`flex min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-2 font-mono text-[11px] transition-colors sm:px-3 sm:text-xs ${
                           active
                             ? "bg-[#11161f] font-semibold text-[#c8ff2e] shadow-sm"
                             : "text-[#a1a7b3] hover:text-[#f4f5f7]"
                         }`}
                       >
-                        <Icon className="h-3.5 w-3.5" />
-                        <span className="truncate">{tab.label}</span>
+                        <Icon className="h-3.5 w-3.5 shrink-0" />
+                        <span className="truncate sm:hidden">
+                          {tab.shortLabel}
+                        </span>
+                        <span className="hidden truncate sm:inline">
+                          {tab.label}
+                        </span>
                       </button>
                     );
                   })}
                 </div>
 
-                <div className="bg-dot-matrix relative flex-1 rounded-xl border border-white/10 bg-[#050608] p-4 sm:p-5">
+                <div className="bg-dot-matrix relative min-w-0 flex-1 rounded-xl border border-white/10 bg-[#050608] p-4 sm:p-5">
                   {activeTab === "web" ? <WebPreviewPanel /> : null}
                   {activeTab === "android" ? <AndroidPreviewPanel /> : null}
                   {activeTab === "architecture" ? (
