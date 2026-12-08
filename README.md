@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# amolpratap.com
 
-## Getting Started
+Personal portfolio and technical showcase for **Amol Pratap**, built with Next.js (App Router), TypeScript, Tailwind CSS, and Framer Motion.
 
-First, run the development server:
+Live site: [amolpratap.com](https://amolpratap.com)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Overview
+
+- **Flagship Product Showcase**: Case study for [AlphaResult](https://alpharesult.in) covering its Next.js web platform, React Native Android app, FastAPI backend, and PyMuPDF document pipeline.
+- **Projects & Systems**: Showcases active development ([digitalattendance.online](https://www.digitalattendance.online)), live demos, planned 3D architecture, and open-source repositories.
+- **Interactive Skills & Credentials**: Filterable technical stack, engineering experience, academic track, and competition achievements.
+- **Printable CV**: Dedicated `/resume` route formatted with `@media print` for clean PDF export.
+- **SEO & Metadata**: Dynamic Open Graph image, app icons, `sitemap.xml`, and `robots.txt`.
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS v4
+- **Animation**: Framer Motion
+- **Icons**: Lucide React
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── page.tsx              # Main portfolio route
+│   ├── resume/page.tsx       # Printable technical CV
+│   ├── layout.tsx            # Metadata, fonts, JSON-LD
+│   ├── opengraph-image.tsx   # Dynamic OG card
+│   ├── sitemap.ts            # Sitemap generator
+│   └── robots.ts             # Robots policy
+├── components/               # Section & UI components
+└── data/
+    └── portfolio.ts          # Portfolio content & configuration
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local Development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open `http://localhost:3000` in your browser.
 
-## Learn More
+### Optional Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+See `.env.example` for optional public contact and resume link overrides.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run lint
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Author
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Website**: [amolpratap.com](https://amolpratap.com)
+- **GitHub**: [@amolapratap](https://github.com/amolapratap)
+- **LinkedIn**: [linkedin.com/in/amolpratap](https://www.linkedin.com/in/amolpratap)
+- **Email**: [amol.amolpratap@gmail.com](mailto:amol.amolpratap@gmail.com)
