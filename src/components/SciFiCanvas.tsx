@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { getThemeMeta } from "@/data/themes";
+import { useTheme } from "./ThemeProvider";
 
 interface ParticleNode {
   x: number;
@@ -13,6 +15,7 @@ interface ParticleNode {
 
 export function SciFiCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const { theme } = useTheme();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -20,6 +23,8 @@ export function SciFiCanvas() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const current = getThemeMeta(theme);
+    const isLight = current.mode === "light";
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -43,9 +48,8 @@ export function SciFiCanvas() {
     const drawFrame = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Subtle horizon perspective arc
       ctx.save();
-      ctx.strokeStyle = "rgba(200, 255, 46, 0.06)";
+      ctx.strokeStyle = `rgba(${current.accentRgb}, ${isLight ? 0.14 : 0.08})`;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.ellipse(
@@ -59,7 +63,7 @@ export function SciFiCanvas() {
       );
       ctx.stroke();
 
-      ctx.strokeStyle = "rgba(34, 211, 238, 0.05)";
+      ctx.strokeStyle = `rgba(${current.secondaryRgb}, ${isLight ? 0.12 : 0.06})`;
       ctx.beginPath();
       ctx.ellipse(
         width * 0.65 - (mouseX - width * 0.5) * 0.015,
@@ -98,11 +102,11 @@ export function SciFiCanvas() {
           const dist = Math.hypot(dx, dy);
 
           if (dist < 145) {
-            const alpha = (1 - dist / 145) * 0.14;
+            const alpha = (1 - dist / 145) * (isLight ? 0.16 : 0.14);
             ctx.strokeStyle =
               p.accent || q.accent
-                ? `rgba(200, 255, 46, ${alpha})`
-                : `rgba(148, 163, 184, ${alpha * 0.75})`;
+                ? `rgba(${current.accentRgb}, ${alpha})`
+                : `rgba(${current.nodeRgb}, ${alpha * 0.5})`;
             ctx.lineWidth = 0.8;
             ctx.beginPath();
             ctx.moveTo(px, py);
@@ -112,8 +116,8 @@ export function SciFiCanvas() {
         }
 
         ctx.fillStyle = p.accent
-          ? "rgba(200, 255, 46, 0.72)"
-          : "rgba(244, 245, 247, 0.35)";
+          ? `rgba(${current.accentRgb}, ${isLight ? 0.8 : 0.72})`
+          : `rgba(${current.nodeRgb}, ${isLight ? 0.28 : 0.35})`;
         ctx.beginPath();
         ctx.arc(px, py, p.accent ? 1.8 : 1.2, 0, Math.PI * 2);
         ctx.fill();
@@ -145,7 +149,7 @@ export function SciFiCanvas() {
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("pointermove", handlePointerMove);
     };
-  }, []);
+  }, [theme]);
 
   return (
     <canvas

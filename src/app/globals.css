@@ -1,25 +1,89 @@
 @import "tailwindcss";
 
-:root {
+:root,
+[data-theme="obsidian"] {
   --bg-canvas: #050608;
   --bg-surface: #0b0e13;
   --bg-elevated: #11161f;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
   --text-primary: #f4f5f7;
   --text-secondary: #a1a7b3;
   --text-muted: #6b7280;
-  --accent-lime: #c8ff2e;
-  --accent-cyan: #22d3ee;
-  --accent-violet: #a78bfa;
+  --accent: #c8ff2e;
+  --accent-ink: #050608;
+  --accent-glow: rgba(200, 255, 46, 0.1);
+  --secondary-glow: rgba(34, 211, 238, 0.05);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --scanline-line: rgba(255, 255, 255, 0.018);
+  --dot-color: rgba(200, 255, 46, 0.14);
+}
+
+[data-theme="cyber"] {
+  --bg-canvas: #030811;
+  --bg-surface: #081120;
+  --bg-elevated: #0e1b33;
+  --border-subtle: rgba(56, 189, 248, 0.16);
+  --border-strong: rgba(56, 189, 248, 0.3);
+  --text-primary: #eef6ff;
+  --text-secondary: #93b4d4;
+  --text-muted: #6482a3;
+  --accent: #22d3ee;
+  --accent-ink: #030811;
+  --accent-glow: rgba(34, 211, 238, 0.12);
+  --secondary-glow: rgba(56, 189, 248, 0.07);
+  --grid-line: rgba(34, 211, 238, 0.045);
+  --scanline-line: rgba(34, 211, 238, 0.02);
+  --dot-color: rgba(34, 211, 238, 0.16);
+}
+
+[data-theme="nebula"] {
+  --bg-canvas: #07060d;
+  --bg-surface: #100e1b;
+  --bg-elevated: #181429;
+  --border-subtle: rgba(167, 139, 250, 0.16);
+  --border-strong: rgba(167, 139, 250, 0.32);
+  --text-primary: #f5f3ff;
+  --text-secondary: #b4accf;
+  --text-muted: #7b7299;
+  --accent: #a78bfa;
+  --accent-ink: #07060d;
+  --accent-glow: rgba(167, 139, 250, 0.12);
+  --secondary-glow: rgba(34, 211, 238, 0.06);
+  --grid-line: rgba(167, 139, 250, 0.04);
+  --scanline-line: rgba(167, 139, 250, 0.018);
+  --dot-color: rgba(167, 139, 250, 0.16);
+}
+
+[data-theme="light"] {
+  --bg-canvas: #f4f6f8;
+  --bg-surface: #ffffff;
+  --bg-elevated: #e9edf2;
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.22);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #3f6212;
+  --accent-ink: #ffffff;
+  --accent-glow: rgba(101, 163, 13, 0.1);
+  --secondary-glow: rgba(14, 116, 144, 0.07);
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --scanline-line: rgba(15, 23, 42, 0.015);
+  --dot-color: rgba(63, 98, 18, 0.14);
 }
 
 @theme inline {
-  --color-background: var(--bg-canvas);
-  --color-foreground: var(--text-primary);
+  --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
   --color-elevated: var(--bg-elevated);
-  --color-lime: var(--accent-lime);
+  --color-ink: var(--text-primary);
+  --color-ink-muted: var(--text-secondary);
+  --color-ink-dim: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
@@ -29,6 +93,7 @@ html {
   scroll-behavior: smooth;
   color-scheme: dark;
   background-color: var(--bg-canvas);
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -48,18 +113,19 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 ::selection {
-  background-color: rgba(200, 255, 46, 0.25);
-  color: #f4f5f7;
+  background-color: color-mix(in oklab, var(--accent) 26%, transparent);
+  color: var(--text-primary);
 }
 
 /* Precision architectural coordinate grid */
 .bg-architectural-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -67,8 +133,8 @@ body {
 .bg-hud-scanlines {
   background-image: repeating-linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0.018) 0px,
-    rgba(255, 255, 255, 0.018) 1px,
+    var(--scanline-line) 0px,
+    var(--scanline-line) 1px,
     transparent 1px,
     transparent 3px
   );
@@ -76,8 +142,59 @@ body {
 
 /* Subtle dot matrix for telemetry panels */
 .bg-dot-matrix {
-  background-image: radial-gradient(rgba(200, 255, 46, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
   background-size: 16px 16px;
+}
+
+/* Theme-aware hero atmospheric spotlight */
+.hero-spotlight {
+  background: radial-gradient(
+    circle,
+    var(--accent-glow) 0%,
+    var(--secondary-glow) 42%,
+    transparent 72%
+  );
+}
+
+/* Theme-safe status badge tones */
+.status-dev {
+  border-color: rgba(245, 158, 11, 0.4);
+  background-color: rgba(245, 158, 11, 0.1);
+  color: #fcd34d;
+}
+[data-theme="light"] .status-dev {
+  color: #b45309;
+  border-color: rgba(180, 83, 9, 0.3);
+}
+
+.status-planned {
+  border-color: rgba(139, 92, 246, 0.4);
+  background-color: rgba(139, 92, 246, 0.1);
+  color: #c4b5fd;
+}
+[data-theme="light"] .status-planned {
+  color: #6d28d9;
+  border-color: rgba(109, 40, 217, 0.3);
+}
+
+.status-demo {
+  border-color: rgba(6, 182, 212, 0.4);
+  background-color: rgba(6, 182, 212, 0.1);
+  color: #67e8f9;
+}
+[data-theme="light"] .status-demo {
+  color: #0e7490;
+  border-color: rgba(14, 116, 144, 0.3);
+}
+
+.status-learning {
+  border-color: rgba(14, 165, 233, 0.4);
+  background-color: rgba(14, 165, 233, 0.1);
+  color: #7dd3fc;
+}
+[data-theme="light"] .status-learning {
+  color: #0369a1;
+  border-color: rgba(3, 105, 161, 0.3);
 }
 
 @keyframes hud-scan {
@@ -95,7 +212,7 @@ body {
 
 /* Keyboard focus ring */
 :focus-visible {
-  outline: 2px solid var(--accent-lime);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 

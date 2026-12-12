@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X, FileText, ArrowUpRight } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
+import { ThemeSwitcher } from "./ThemeSwitcher";
 import { PROFILE } from "@/data/portfolio";
 
 const NAV_LINKS = [
@@ -42,7 +43,7 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-white/10 bg-[#050608]/85 shadow-[0_8px_30px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+          ? "border-b border-line bg-canvas/85 shadow-lg backdrop-blur-xl"
           : "border-b border-transparent bg-transparent"
       }`}
     >
@@ -52,36 +53,38 @@ export function Navbar() {
           className="group flex items-center gap-2.5 rounded-md py-1 focus-visible:outline-none"
           aria-label="Amol Pratap — Home"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-md border border-[#c8ff2e]/50 bg-[#0b0e13] font-display text-sm font-bold tracking-tight text-[#f4f5f7] shadow-[0_0_16px_rgba(200,255,46,0.12)] transition-all group-hover:border-[#c8ff2e] group-hover:bg-[#c8ff2e] group-hover:text-[#050608]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-md border border-accent/55 bg-surface font-display text-sm font-bold tracking-tight text-ink shadow-[0_0_16px_var(--accent-glow)] transition-all group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink">
             {PROFILE.initials}
           </span>
-          <span className="font-mono text-xs tracking-wider text-[#a1a7b3] transition-colors group-hover:text-[#f4f5f7]">
+          <span className="font-mono text-xs tracking-wider text-ink-muted transition-colors group-hover:text-ink">
             {PROFILE.domainLabel}
           </span>
         </Link>
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-1 rounded-full border border-white/10 bg-[#0b0e13]/75 px-2 py-1 backdrop-blur-md md:flex"
+          className="hidden items-center gap-1 rounded-full border border-line bg-surface/80 px-2 py-1 backdrop-blur-md lg:flex"
         >
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="rounded-full px-3 py-1.5 font-mono text-[11px] tracking-wide text-[#a1a7b3] transition-colors hover:bg-white/5 hover:text-[#c8ff2e]"
+              className="rounded-full px-3 py-1.5 font-mono text-[11px] tracking-wide text-ink-muted transition-colors hover:bg-elevated hover:text-accent"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 lg:flex">
+          <ThemeSwitcher />
+
           <a
             href={PROFILE.links.github}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Amol Pratap on GitHub"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/10 bg-[#0b0e13] text-[#a1a7b3] transition-colors hover:border-[#c8ff2e]/40 hover:text-[#c8ff2e]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line bg-surface text-ink-muted transition-colors hover:border-accent/45 hover:text-accent"
           >
             <GitHubIcon className="h-4 w-4" />
           </a>
@@ -91,7 +94,7 @@ export function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Amol Pratap on LinkedIn"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/10 bg-[#0b0e13] text-[#a1a7b3] transition-colors hover:border-[#c8ff2e]/40 hover:text-[#c8ff2e]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line bg-surface text-ink-muted transition-colors hover:border-accent/45 hover:text-accent"
           >
             <LinkedInIcon className="h-4 w-4" />
           </a>
@@ -101,7 +104,7 @@ export function Navbar() {
               href={resumeHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#c8ff2e]/45 bg-[#c8ff2e]/10 px-3.5 font-mono text-xs font-medium text-[#c8ff2e] transition-colors hover:bg-[#c8ff2e] hover:text-[#050608]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-accent/45 bg-accent/10 px-3.5 font-mono text-xs font-medium text-accent transition-colors hover:bg-accent hover:text-accent-ink"
             >
               <FileText className="h-3.5 w-3.5" />
               Resume
@@ -110,7 +113,7 @@ export function Navbar() {
           ) : (
             <Link
               href={resumeHref}
-              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#c8ff2e]/45 bg-[#c8ff2e]/10 px-3.5 font-mono text-xs font-medium text-[#c8ff2e] transition-colors hover:bg-[#c8ff2e] hover:text-[#050608]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-accent/45 bg-accent/10 px-3.5 font-mono text-xs font-medium text-accent transition-colors hover:bg-accent hover:text-accent-ink"
             >
               <FileText className="h-3.5 w-3.5" />
               Resume / CV
@@ -118,22 +121,25 @@ export function Navbar() {
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation"
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/10 bg-[#0b0e13] text-[#f4f5f7] md:hidden"
-        >
-          {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeSwitcher />
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line bg-surface text-ink"
+          >
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
       </div>
 
       {mobileOpen ? (
         <div
           id="mobile-navigation"
-          className="border-b border-white/10 bg-[#050608]/95 px-4 pb-6 pt-3 backdrop-blur-xl md:hidden"
+          className="border-b border-line bg-canvas/95 px-4 pb-6 pt-3 backdrop-blur-xl lg:hidden"
         >
           <nav aria-label="Mobile" className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => (
@@ -141,19 +147,23 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-md px-3 py-2.5 font-mono text-sm text-[#a1a7b3] transition-colors hover:bg-white/5 hover:text-[#c8ff2e]"
+                className="rounded-md px-3 py-2.5 font-mono text-sm text-ink-muted transition-colors hover:bg-elevated hover:text-accent"
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
+          <div className="mt-4 border-t border-line pt-4">
+            <ThemeSwitcher compact />
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4">
             <a
               href={PROFILE.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-md border border-white/15 bg-[#0b0e13] px-3 py-2.5 text-xs font-medium text-[#f4f5f7]"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-md border border-line-strong bg-surface px-3 py-2.5 text-xs font-medium text-ink"
             >
               <GitHubIcon className="h-4 w-4" />
               GitHub
@@ -162,7 +172,7 @@ export function Navbar() {
               href={PROFILE.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-md border border-white/15 bg-[#0b0e13] px-3 py-2.5 text-xs font-medium text-[#f4f5f7]"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-md border border-line-strong bg-surface px-3 py-2.5 text-xs font-medium text-ink"
             >
               <LinkedInIcon className="h-4 w-4" />
               LinkedIn
@@ -172,7 +182,7 @@ export function Navbar() {
                 href={resumeHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#c8ff2e] px-3 py-2.5 font-mono text-xs font-semibold text-[#050608]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-accent px-3 py-2.5 font-mono text-xs font-semibold text-accent-ink"
               >
                 <FileText className="h-4 w-4" />
                 Resume
@@ -181,7 +191,7 @@ export function Navbar() {
               <Link
                 href={resumeHref}
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#c8ff2e] px-3 py-2.5 font-mono text-xs font-semibold text-[#050608]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-accent px-3 py-2.5 font-mono text-xs font-semibold text-accent-ink"
               >
                 <FileText className="h-4 w-4" />
                 Resume / CV

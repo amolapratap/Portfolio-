@@ -15,28 +15,28 @@ export default function ErrorBoundary({
   }, [error]);
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#08090b] px-4 text-[#f4f5f7]">
-      <div className="max-w-md rounded-2xl border border-white/10 bg-[#0e1116] p-8 text-center">
-        <p className="font-mono text-xs tracking-widest text-[#c8ff2e] uppercase">
+    <main className="flex min-h-screen items-center justify-center bg-canvas px-4 text-ink">
+      <div className="max-w-md rounded-2xl border border-line bg-surface p-8 text-center">
+        <p className="font-mono text-xs tracking-widest text-accent uppercase">
           Runtime Recovery
         </p>
         <h1 className="mt-3 font-display text-2xl font-bold">
           Something unexpected happened
         </h1>
-        <p className="mt-2 text-sm text-[#a1a7b3]">
+        <p className="mt-2 text-sm text-ink-muted">
           Try reloading this view or returning to the homepage.
         </p>
         <div className="mt-6 flex justify-center gap-3">
           <button
             type="button"
             onClick={() => reset()}
-            className="rounded-md bg-[#c8ff2e] px-4 py-2 text-xs font-semibold text-[#08090b]"
+            className="rounded-md bg-accent px-4 py-2 text-xs font-semibold text-accent-ink"
           >
             Retry
           </button>
           <Link
             href="/"
-            className="rounded-md border border-white/15 px-4 py-2 text-xs text-[#f4f5f7]"
+            className="rounded-md border border-line-strong px-4 py-2 text-xs text-ink"
           >
             Home
           </Link>

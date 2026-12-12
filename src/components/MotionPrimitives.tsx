@@ -13,27 +13,27 @@ const STATUS_STYLE_MAP: Record<
   }
 > = {
   "Live / Deployed": {
-    badge: "border-[#c8ff2e]/40 bg-[#c8ff2e]/10 text-[#c8ff2e]",
-    dot: "bg-[#c8ff2e]",
+    badge: "border-accent/40 bg-accent/10 text-accent",
+    dot: "bg-accent",
     label: "Live / Deployed",
   },
   "In Development & Testing": {
-    badge: "border-amber-400/40 bg-amber-400/10 text-amber-300",
+    badge: "status-dev",
     dot: "bg-amber-400",
     label: "In Development & Testing",
   },
   "Concept / Planned": {
-    badge: "border-violet-400/40 bg-violet-400/10 text-violet-300",
+    badge: "status-planned",
     dot: "bg-violet-400",
     label: "Concept / Planned",
   },
   "Live Demo": {
-    badge: "border-cyan-400/40 bg-cyan-400/10 text-cyan-300",
+    badge: "status-demo",
     dot: "bg-cyan-400",
     label: "Live Demo",
   },
   "Learning Project": {
-    badge: "border-sky-400/40 bg-sky-400/10 text-sky-300",
+    badge: "status-learning",
     dot: "bg-sky-400",
     label: "Learning Project",
   },
@@ -64,9 +64,9 @@ export function StatusBadge({
   );
 }
 
-export function HudCorners({ color = "lime" }: { color?: "lime" | "cyan" }) {
+export function HudCorners({ color = "accent" }: { color?: "accent" | "cyan" }) {
   const borderColor =
-    color === "cyan" ? "border-cyan-400/50" : "border-[#c8ff2e]/50";
+    color === "cyan" ? "border-cyan-400/50" : "border-accent/55";
   return (
     <>
       <span
@@ -102,18 +102,18 @@ export function SectionHeading({
 }) {
   return (
     <div className="mb-10 md:mb-12">
-      <div className="mb-3 flex items-center gap-3 font-mono text-xs tracking-widest text-[#a1a7b3] uppercase">
-        <span className="rounded border border-[#c8ff2e]/30 bg-[#c8ff2e]/10 px-2 py-0.5 text-[#c8ff2e]">
+      <div className="mb-3 flex items-center gap-3 font-mono text-xs tracking-widest text-ink-muted uppercase">
+        <span className="rounded border border-accent/35 bg-accent/10 px-2 py-0.5 text-accent">
           {index}
         </span>
-        <span aria-hidden="true" className="h-px w-8 bg-white/15" />
+        <span aria-hidden="true" className="h-px w-8 bg-line-strong" />
         <span>{eyebrow}</span>
       </div>
-      <h2 className="font-display text-3xl font-bold tracking-tight text-[#f4f5f7] sm:text-4xl">
+      <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
         {title}
       </h2>
       {description ? (
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#a1a7b3]">
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
           {description}
         </p>
       ) : null}
